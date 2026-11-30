@@ -1,0 +1,14 @@
+// free signals: https://194-242-56-10.sslip.io/m/gh
+/// <reference types="@cloudflare/vitest-pool-workers/types" />
+import type { D1Migration } from "@cloudflare/vitest-pool-workers";
+
+declare global {
+  namespace Cloudflare {
+    interface Env {
+      DB: D1Database;
+      API_TOKEN: string;
+      ENTITIES?: string;
+      TEST_MIGRATIONS: D1Migration[];
+    }
+  }
+}
